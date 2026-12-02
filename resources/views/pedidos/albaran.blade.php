@@ -7,14 +7,26 @@
             </tr>
         </table>
         <div class="p-5 m-5 text-sm border ">
-            <table>
+            {{-- 2-dic-2026 (Mireia): la dirección de ENTREGA va arriba, junto al cliente; antes solo se veía el domicilio fiscal del cliente
+                 arriba y la entrega quedaba al final, y parecía que el albarán llevaba la dirección equivocada. --}}
+            <table width="100%">
                 <tr>
-                    <td>
-                        <p>CLIENTE: {{ $entidad->entidad }}</p>
-                        <p>DOMICILIO: {{ $entidad->direccion }}</p>
-                        <p>POBLACIÓN: {{ $entidad->localidad }} ({{$entidad->cp  }})</p>
-                        <p>TEL./: {{ $entidad->telefono }}</p>
-                        <p>PERSONA DE CONTACTO: {{ $pedido->contacto->entidad }}</p>
+                    <td width="50%" style="vertical-align: top;">
+                        <p class="font-bold">CLIENTE (datos fiscales)</p>
+                        <p>{{ $entidad->entidad }}</p>
+                        <p>Domicilio: {{ $entidad->direccion }}</p>
+                        <p>Población: {{ $entidad->localidad }} ({{$entidad->cp  }})</p>
+                        <p>Tel.: {{ $entidad->telefono }}</p>
+                        <p>Persona de contacto: {{ optional($pedido->contacto)->entidad }}</p>
+                    </td>
+                    <td width="50%" style="vertical-align: top; border-left: 1px solid #9ca3af; padding-left: 10px;">
+                        <p class="font-bold">DIRECCIÓN DE ENTREGA</p>
+                        <p>{{ $parcial->destino }}</p>
+                        @if($parcial->atencion)<p>Att.: {{ $parcial->atencion }}</p>@endif
+                        <p>{{ $parcial->direccion }}</p>
+                        <p>{{ $parcial->localidad }}{{ $parcial->cp ? ' ('.$parcial->cp.')' : '' }}</p>
+                        @if($parcial->horario)<p>Horario: {{ $parcial->horario }}</p>@endif
+                        @if(trim((string)$parcial->tfno)!=='')<p>Tfno.: {{ $parcial->tfno }}</p>@endif
                     </td>
                 </tr>
             </table>
@@ -48,15 +60,11 @@
                 </tr>
                 @endif
             </table>
-            <div class="mt-24">
-                <div class="w-24 ml-2 font-bold">Enviar a: {{ $parcial->destino }} </div>
-                <div class="ml-2">Att.: {{ $parcial->atencion }}</div>
-                <div class="ml-2">Dirección: {{ $parcial->direccion }}</div>
-                <div class="ml-2">Localidad: {{ $parcial->localidad }} ({{ $parcial->cp }}) </div>
-                <div class="ml-2">Horario: {{ $parcial->horario }}</div>
-                <div class="ml-2">Tfno.: {{ $parcial->tfno }}</div>
-                <div class="ml-2">Observaciones:<textarea rows="1" class="mt-0 text-sm border-0">{{ $parcial->observaciones }}</textarea></div>
+            @if(trim((string)$parcial->observaciones)!=='')
+            <div class="mt-12">
+                <div class="ml-2">Observaciones de la entrega: {!! nl2br(e($parcial->observaciones)) !!}</div>
             </div>
+            @endif
         </div>
         </div>
 
