@@ -34,6 +34,21 @@ class Pedido extends Model
     public function incidencias(){return $this->hasMany(PedidoIncidencia::class,'pedido_id','id');}
     public function retrasos(){return $this->hasMany(PedidoRetraso::class,'pedido_id','id');}
     public function distribuciones(){return $this->hasMany(PedidoDistribucion::class,'pedido_id','id');}
+
+    // Destinos del cliente elegidos en las distribuciones del pedido (sin repetir).
+    public function destinosDeDistribucion(){
+        return EntidadDestino::where('entidad_id',$this->cliente_id)
+            ->whereIn('id',$this->distribuciones()->whereNotNull('entidad_destino_id')->pluck('entidad_destino_id'))
+            ->orderBy('destino')->get();
+    }
+
+    // El destino del albarán cuando no hay duda: todas las distribuciones del pedido apuntan al mismo. Si no, null (se pregunta).
+    public function destinoUnicoDeDistribucion(){
+        $destinos=$this->destinosDeDistribucion();
+        if($destinos->count()!==1) return null;
+        $otras=$this->distribuciones()->where(fn($q)=>$q->whereNull('entidad_destino_id')->orWhere('entidad_destino_id','!=',$destinos[0]->id))->exists();
+        return $otras ? null : $destinos[0];
+    }
     public function facturadetalles(){return $this->hasMany(facturadetalle::class,'pedido_id','id');}
     public function laminado(){return $this->belongsTo(Laminado::class);}
 

@@ -156,6 +156,8 @@ class PedidoParciales extends Component
             'comentario'=>$this->valorcampo5,
         ]);
         $pedido=Pedido::find($this->pedidoid);
+        // Un solo destino en la distribución: el albarán sale ya relleno. Con varios, la ficha del albarán pregunta cuál.
+        if($destino=$pedido->destinoUnicoDeDistribucion()) $p->copiarDestino($destino)->save();
         $pedido->hayParciales=$pedido->hayParciales+1;
         $pedido->save();
 

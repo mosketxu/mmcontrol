@@ -59,30 +59,21 @@ class PedidoParcial extends Component
     public function render(){
         $entidad=Entidad::find($this->pedido->cliente_id);
         $destinos=EntidadDestino::where('entidad_id',$this->pedido->cliente_id)->get();
-        return view('livewire.pedido.pedido-parcial',compact('entidad','destinos'));
+        // Solo se pregunta mientras el albarán no tiene destino.
+        $porElegir=($this->parcial->destino || $this->escliente) ? collect() : $this->pedido->destinosDeDistribucion();
+        return view('livewire.pedido.pedido-parcial',compact('entidad','destinos','porElegir'));
     }
 
     public function updatedDestinocalculado(){
-        $d=EntidadDestino::find($this->destinocalculado);
-        if ($d) {
-            $this->parcial->destino=$d->destino;
-            $this->parcial->atencion=$d->atencion;
-            $this->parcial->direccion=$d->direccion;
-            $this->parcial->localidad=$d->localidad;
-            $this->parcial->cp=$d->cp;
-            $this->parcial->horario=$d->horario;
-            $this->parcial->tfno=$d->tfno;
-            $this->parcial->observaciones=$d->observaciones;
-        } else {
-            $this->parcial->destino='';
-            $this->parcial->atencion='';
-            $this->parcial->direccion='';
-            $this->parcial->localidad='';
-            $this->parcial->cp='';
-            $this->parcial->horario='';
-            $this->parcial->tfno='';
-            $this->parcial->observaciones='';
-        }
+        $this->parcial->copiarDestino(EntidadDestino::where('entidad_id',$this->pedido->cliente_id)->find($this->destinocalculado));
+    }
+
+    // Respuesta a «¿para qué destino es este albarán?»: rellena y guarda.
+    public function elegirDestino($destinoid){
+        $d=$this->pedido->destinosDeDistribucion()->firstWhere('id',(int)$destinoid);
+        if(!$d || $this->escliente) return;
+        $this->parcial->copiarDestino($d);
+        $this->save();
     }
 
     public function save(){

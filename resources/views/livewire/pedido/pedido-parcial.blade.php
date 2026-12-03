@@ -4,6 +4,20 @@
             <div class="">
                 @include('errores')
             </div>
+            @if($porElegir->isNotEmpty())
+                <div class="p-2 m-2 border border-yellow-300 rounded-md bg-yellow-50">
+                    <div class="font-bold text-gray-700">¿Para qué destino es este albarán?</div>
+                    <div class="flex flex-wrap mt-1">
+                        @foreach($porElegir as $d)
+                            <button type="button" wire:click="elegirDestino({{ $d->id }})" wire:key="elegir-{{ $d->id }}"
+                                class="px-3 py-1 mb-1 mr-2 text-sm text-left bg-white border border-blue-300 rounded-md hover:bg-blue-100">
+                                <span class="font-bold">{{ $d->destino }}</span><br>
+                                <span class="text-gray-500">{{ $d->direccion }} {{ $d->cp }} {{ $d->localidad }}</span>
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
             {{-- datos del parcial --}}
             <div class="grid grid-cols-3 gap-1 p-2 m-2 border">
                 <div class="">

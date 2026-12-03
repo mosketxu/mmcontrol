@@ -11,7 +11,7 @@ class PedidoDistribucion extends Model
 
     protected $table = 'pedido_distribuciones';
 
-    protected $fillable = ['pedido_id','fecha','cantidad','importe','comentario'];
+    protected $fillable = ['pedido_id','entidad_destino_id','fecha','cantidad','importe','comentario'];
 
     public function pedido()
     {
