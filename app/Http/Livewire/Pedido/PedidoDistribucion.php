@@ -113,6 +113,7 @@ class PedidoDistribucion extends Component
     }
 
     public function mount($pedidoid,$ruta,$tipo){
+        $this->pedidoid=$pedidoid;
         $this->valorcampofecha=now()->format('Y-m-d');
         $this->pedido=Pedido::find($pedidoid);
         $this->tipo=$tipo;
@@ -125,7 +126,7 @@ class PedidoDistribucion extends Component
         $valores=ModelsPedidoDistribucion::query()
         ->where('pedido_id',$this->pedido->id)
         ->search('comentario',$this->search)
-        ->select('id','fecha as valorcampofecha','cantidad as valorcampo2','importe as valorcampo3','comentario as valorcampo4')
+        ->select('id','entidad_destino_id','fecha as valorcampofecha','cantidad as valorcampo2','importe as valorcampo3','comentario as valorcampo4')
         ->orderBy('fecha')
         ->get();
 
@@ -136,14 +137,18 @@ class PedidoDistribucion extends Component
 
     public function changeCampo(ModelsPedidoDistribucion $valor,$campo,$valorcampo){
         $p=ModelsPedidoDistribucion::find($valor->id);
+        if($campo=='entidad_destino_id') $valorcampo=$this->destinoDelCliente($valorcampo)?->id;
         $p->$campo=$valorcampo;
         $p->save();
         $this->dispatchBrowserEvent('notify', 'Distribución Actualizada.');
     }
 
+    private function destinoDelCliente($id){
+        return $id ? EntidadDestino::where('entidad_id',$this->pedido->cliente_id)->find($id) : null;
+    }
+
     public function updatedDistribucion(){
-        if($this->distribucion!=''){
-            $dis=EntidadDestino::find($this->distribucion);
+        if($dis=$this->destinoDelCliente($this->distribucion)){
             $this->valorcampo4=$dis->destino ."\n". 'A la atención de:'. $dis->atencion ."\n".$dis->direccion ." ". $dis->localidad . " " . $dis->cp . "\n" . 'Horario:'. $dis->horario ."\n". 'Tfno.:' .$dis->tfno . "\n" .'Obs: '. $dis->observaciones  ;
         }
     }
@@ -154,6 +159,7 @@ class PedidoDistribucion extends Component
         $this->validate();
         ModelsPedidoDistribucion::create([
             'pedido_id'=>$this->pedidoid,
+            'entidad_destino_id'=>$this->destinoDelCliente($this->distribucion)?->id,
             'fecha'=>$this->valorcampofecha,
             'cantidad'=>$this->valorcampo2,
             'importe'=>$this->valorcampo3,
@@ -170,6 +176,7 @@ class PedidoDistribucion extends Component
         $this->valorcampo2='0';
         $this->valorcampo3='0';
         $this->valorcampo4='';
+        $this->distribucion='';
         $this->valorcampoimg='';
         $this->campofechavisible=1;
         $this->campo2visible=1;

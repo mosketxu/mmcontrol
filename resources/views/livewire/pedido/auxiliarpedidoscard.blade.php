@@ -109,6 +109,12 @@
                                 <textarea  rows="2" cols="{{ $colstextarea4 }}"
                                     wire:change="changeCampo({{ $valor }},'{{ $campo4 }}',$event.target.value)"
                                     class="block text-xs font-thin text-left text-gray-500 border-0 rounded-md" {{ $campo4disabled }} {{$escliente}}>{{ $valor->valorcampo4 }}</textarea>
+                                @if(isset($distribuciones) && !Auth::user()->hasRole('Cliente'))
+                                    <div class="flex items-center w-6/12 mb-1 space-x-1 text-xs">
+                                        <span class="text-gray-500 whitespace-nowrap">Destino del albarán:</span>
+                                        <x-combo accion="changeCampo({{ $valor->id }},'entidad_destino_id',v)" :valor="$valor->entidad_destino_id" :options="collect($distribuciones)->map(fn($d)=>['id'=>$d->id,'label'=>$d->destino.' · '.$d->direccion.' '.$d->localidad])->values()->all()" placeholder="-- Sin destino --" />
+                                    </div>
+                                @endif
                             @else
                             <input type="{{ $tipocampo4 }}" value="{{ $valor->valorcampo4 }}"
                                 wire:change="changeCampo({{ $valor }},'{{ $campo4 }}',$event.target.value)"
@@ -251,7 +257,7 @@
                                 </div>
                             @endif
                             @if(isset($distribuciones))
-                                <x-combo wire:model.lazy="distribucion" :options="collect($distribuciones)->map(fn($distribucion)=>['id'=>$distribucion->id,'label'=>($distribucion->destino)])->values()->all()" placeholder="--Elige distribución--" />
+                                <x-combo wire:model.lazy="distribucion" :options="collect($distribuciones)->map(fn($distribucion)=>['id'=>$distribucion->id,'label'=>($distribucion->destino.' · '.$distribucion->direccion.' '.$distribucion->localidad)])->values()->all()" placeholder="-- Selecciona un destino --" />
                             @endif
                             <div class="flex-col w-1/12 text-right">
                                 <button type="submit" class="items-center pl-1 mx-0 mt-2 text-center w-7 "><x-icon.save-a class="text-blue"></x-icon.save-a></button>

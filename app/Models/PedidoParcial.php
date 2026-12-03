@@ -16,6 +16,14 @@ class PedidoParcial extends Model
     protected $fillable = ['pedido_id','fecha','cantidad','importe','comentario','destino','atencion','direccion','cp','localidad','horario','telefono','observaciones'];
 
     public function pedido(){return $this->belongsTo(Pedido::class,'pedido_id');}
+
+    // Copia los datos de entrega de un destino del cliente (sin guardar). Con null los deja en blanco.
+    public function copiarDestino(?EntidadDestino $d){
+        foreach(['destino','atencion','direccion','localidad','cp','horario','tfno','observaciones'] as $campo){
+            $this->$campo=$d ? $d->$campo : '';
+        }
+        return $this;
+    }
     public function parcialdetalles(){return $this->hasMany(PedidoparcialDetalle::class,'parcial_id');}
 
     // Precio unidad del pedido para una línea del albarán: producto del pedido con la misma referencia (o el único producto);
