@@ -16,7 +16,7 @@ class Entidad extends Model
                         'nif','tfno','emailgral','emailadm','emailaux','web',
                         'banco1','iban1','banco2','iban2','cuenta_bancaria_id',
                         'vencimientofechafactura','credito','empresacredito','importecredito','vigenciacredito',
-                        'metodopago_id','metodopago','diavencimiento','observaciones'];
+                        'metodopago_id','metodopago','diavencimiento','observaciones','especificaciones'];
 
     protected $casts = [
         'fecha_ini' => 'date',

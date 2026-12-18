@@ -43,8 +43,8 @@
             </div>
             {{-- observaciones --}}
             <div class="w-4/12 ">
-                <textarea wire:model.defer="observaciones" rows="1"
-                class="w-full pr-2 text-xs font-thin text-left text-gray-500 border-0 rounded-md" {{$escliente}}></textarea>
+                <textarea wire:model.defer="observaciones" rows="3"
+                style="resize:vertical" class="w-full pr-2 text-xs font-thin text-left text-gray-500 border-0 rounded-md" {{$escliente}}></textarea>
             </div>
             {{-- botones --}}
             {{-- <div class="flex w-1/12 text-right"> --}}

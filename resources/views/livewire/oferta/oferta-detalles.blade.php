@@ -80,8 +80,8 @@
                 </div>
                 {{-- observaciones --}}
                 <div class="w-3/12 ">
-                    <textarea wire:model.lazy='observaciones' rows="1"
-                    class="w-full py-1 pr-2 text-xs font-thin text-left text-gray-500 bg-green-100 border-0 rounded-md"></textarea>
+                    <textarea wire:model.lazy='observaciones' rows="3"
+                    style="resize:vertical" class="w-full py-1 pr-2 text-xs font-thin text-left text-gray-500 bg-green-100 border-0 rounded-md"></textarea>
                 </div>
                 {{-- botones --}}
                 <div class="w-1/12 text-center">
@@ -124,7 +124,7 @@
                 disabled/>
             </div>
             <div class="w-3/12">
-                <textarea rows="1"
+                <textarea rows="3" style="resize:vertical"
                 class="w-full py-1 text-xs font-thin text-gray-500 border-0 rounded-md"
                 wire:change="changeValor('{{ $odetalle->id }}','observaciones',$event.target.value)" {{$escliente}} {{$deshabilitado}}>{{ $odetalle->observaciones }}</textarea>
                 {{-- <input type="text" value="{{ $odetalle->observaciones }}"

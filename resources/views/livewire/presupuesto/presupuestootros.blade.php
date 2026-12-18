@@ -47,6 +47,7 @@
                                     <x-combo wire:model="idioma_id" :options="collect($idiomas)->map(fn($idioma)=>['id'=>$idioma->id,'label'=>($idioma->nombre)])->values()->all()" :disabled="(bool) ($escliente ?: $deshabilitado)" placeholder="-- Selecciona idioma --"/>
                                 </div>
                             </div>
+                        @include('livewire._especificaciones-cliente')
                             <div class="flex flex-col mx-2 space-y-1 md:space-y-0 md:flex-row md:space-x-2">
                                 {{-- producto ISBN --}}
                                 <div class="w-full form-item">
@@ -186,8 +187,8 @@
                                     </div>
                                     <div class="w-7/12 mx-auto text-center">
                                         <x-jet-label for="observacionesexterno">{{ __('Obs.Ext') }}</x-jet-label>
-                                        <textarea wire:model.lazy="observacionesexterno" rows="2"
-                                            class="w-full py-1 mx-auto text-xs text-blue-600 border-blue-300 rounded-md shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
+                                        <textarea wire:model.lazy="observacionesexterno" rows="3"
+                                            style="resize:vertical" class="w-full py-1 mx-auto text-xs text-blue-600 border-blue-300 rounded-md shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
                                     </div>
                                 </div>
                                 {{-- es pedido o convertir a pedido --}}

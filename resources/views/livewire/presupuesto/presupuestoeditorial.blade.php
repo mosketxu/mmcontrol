@@ -64,6 +64,7 @@
                                 <h3 class="pl-1 font-semibold">Detalle</h3>
                                 <input  wire:model.defer="presupuestoid" type="hidden"/>
                             </div>
+                        @include('livewire._especificaciones-cliente')
                             <div class="flex flex-col mx-2 space-y-1 md:space-y-0 md:flex-row md:space-x-2">
                                 {{-- Proveedor --}}
                                 <div class="w-full form-item">

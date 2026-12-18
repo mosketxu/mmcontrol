@@ -53,6 +53,7 @@ class Ent extends Component
             'entidad.empresacredito'=>'nullable',
             'entidad.vigenciacredito'=>'nullable',
             'entidad.observaciones'=>'nullable',
+            'entidad.especificaciones'=>'nullable',
             'fechaIni'=>'nullable|date',
         ];
     }
@@ -155,6 +156,7 @@ class Ent extends Component
             'importecredito'=>$this->entidad->importecredito,
             'vigenciacredito'=>$this->entidad->vigenciacredito,
             'observaciones'=>$this->entidad->observaciones,
+            'especificaciones'=>$this->entidad->especificaciones,
             ]
         );
 
