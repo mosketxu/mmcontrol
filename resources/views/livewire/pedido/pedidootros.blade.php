@@ -48,6 +48,7 @@
                                 {{$escliente}} {{$deshabilitado}}/>
                             </div>
                         </div>
+                        @include('livewire._especificaciones-cliente')
                         <div class="flex flex-col mx-2 md:space-y-0 md:flex-row md:space-x-4">
                             <div class="w-full form-item">
                                 <x-jet-label for="descripcion">{{ __('Descripción') }}</x-jet-label>

@@ -40,6 +40,7 @@
                                 </div>
                             </div>
                             {{-- Descrip-isbn titulo --}}
+                            @include('livewire._especificaciones-cliente')
                             <div class="flex flex-col mx-2 md:space-y-0 md:flex-row md:space-x-2">
                                 <div class="w-full form-item">
                                     <x-jet-label >{{ __('Descripción') }}</x-jet-label>
@@ -59,7 +60,7 @@
                                 </div>
                                 <div class="w-full mt-1 form-item">
                                     <x-jet-label >{{ __('Observaciones') }}</x-jet-label>
-                                    <textarea wire:model.defer="observaciones" class="w-full text-xs border-gray-300 rounded-md" rows="1" {{$escliente}} {{$deshabilitado}}>{{ old('observaciones') }} </textarea>
+                                    <textarea wire:model.defer="observaciones" style="resize:vertical" class="w-full text-xs border-gray-300 rounded-md" rows="3" {{$escliente}} {{$deshabilitado}}>{{ old('observaciones') }} </textarea>
                                 </div>
                             </div>
                         </div>

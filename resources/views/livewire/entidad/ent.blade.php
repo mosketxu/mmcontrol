@@ -197,6 +197,14 @@
 
             <div class="flex flex-col pl-2 mx-2 space-y-4 md:space-y-0 md:flex-row md:space-x-4">
                 <div class="w-full form-item">
+                    <x-jet-label for="especificaciones">{{ __('Especificaciones cliente') }}</x-jet-label>
+                    <textarea wire:model.defer="entidad.especificaciones" id="especificaciones" class="w-full text-sm border-gray-300 rounded-md" style="resize:vertical" rows="3" placeholder="Se muestran automáticamente en la Solicitud de presupuesto y en la Entrada de pedido de este cliente (p. ej. color corporativo, muestras, papel...)"></textarea>
+                    <x-jet-input-error for="entidad.especificaciones" class="mt-2" />
+                </div>
+            </div>
+
+            <div class="flex flex-col pl-2 mx-2 space-y-4 md:space-y-0 md:flex-row md:space-x-4">
+                <div class="w-full form-item">
                     <x-jet-label for="observaciones">{{ __('Observaciones') }}</x-jet-label>
                     <textarea wire:model.defer="entidad.observaciones" class="w-full text-sm border-gray-300 rounded-md" rows="3">{{ old('observaciones') }} </textarea>
                     <x-jet-input-error for="observaciones" class="mt-2" />
