@@ -10,7 +10,7 @@
             <span class="font-semibold">{{ __('Especificaciones cliente') }}@if($espLargo) <span class="font-normal">({{ $espLineas }} {{ $espLineas == 1 ? 'línea' : 'líneas' }})</span>@endif</span>
             <button type="button" class="ml-3 underline" x-on:click="abierto = !abierto" x-text="abierto ? 'Comprimir ▲' : 'Ver ▼'">{{ $espLargo ? 'Ver ▼' : 'Comprimir ▲' }}</button>
         </div>
-        <div x-show="abierto" @if($espLargo) style="display:none" @endif><span style="white-space:pre-line">{{ $especificacionesCliente }}</span></div>
+        <div class="mt-1" x-show="abierto" @if($espLargo) style="display:none" @endif><span style="white-space:pre-line">{{ $especificacionesCliente }}</span></div>
     </div>
 </div>
 @endif
