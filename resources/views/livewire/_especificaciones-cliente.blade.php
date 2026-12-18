@@ -3,7 +3,7 @@
     $espLineas = filled($especificacionesCliente) ? substr_count(trim($especificacionesCliente), "\n") + 1 : 0;
     $espLargo = $espLineas > 3 || mb_strlen((string) $especificacionesCliente) > 300;
 @endphp
-@if(filled($especificacionesCliente))
+@if(filled($especificacionesCliente) && !Auth::user()->hasRole('Cliente'))
 <div class="mx-2 mt-1" x-data="{ abierto: {{ $espLargo ? 'false' : 'true' }} }">
     <div class="px-3 py-2 text-xs text-yellow-900 bg-yellow-50 border border-yellow-300 rounded-md">
         <div class="flex items-center">
