@@ -40,6 +40,7 @@
                                 </div>
                             </div>
                             {{-- Descrip-isbn titulo --}}
+                            @include('livewire._especificaciones-cliente')
                             <div class="flex flex-col mx-2 md:space-y-0 md:flex-row md:space-x-2">
                                 <div class="w-full form-item">
                                     <x-jet-label >{{ __('Descripción') }}</x-jet-label>
