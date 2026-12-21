@@ -50,6 +50,7 @@ return [
     'distribucion' => 'Distribution',
     'cantidad' => 'Quantity',
     'otros' => 'Others',
+    'especificaciones_cliente' => 'Customer specifications',
     'subpedido' => 'Suborder',
     'referencia' => 'Reference',
     'uds' => 'Units',
