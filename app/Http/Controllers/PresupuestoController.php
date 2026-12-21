@@ -33,6 +33,9 @@ class PresupuestoController extends Controller
         // $idiomaPdf=strtoupper($presupuesto->idioma?->codigo ?? $idioma);
         $proveedor=Entidad::find($presupuesto->proveedor_id);
         $cliente=Entidad::find($presupuesto->cliente_id);
+        // Especificaciones cliente (ficha del cliente): salen también en la Solicitud de presupuesto
+        // que va a la imprenta (petición de Marta 21-dic-2026). El portal de clientes no las pasa.
+        $especificacionesCliente = $cliente?->especificaciones;
         $pdf = new Dompdf();
 
         $locale = strtolower(trim($presupuesto->idioma?->nombre ?? 'es'));
@@ -41,13 +44,13 @@ class PresupuestoController extends Controller
         if($presupuesto->tipo=='1'){
             $producto=$presupuesto->presupuestoproductos->first()?->producto;
                 // if($reducido=='n')
-                $pdf = \PDF::loadView('presupuestos.presupuestopdfeditorial', compact('presupuesto','producto','proveedor','cliente'));
+                $pdf = \PDF::loadView('presupuestos.presupuestopdfeditorial', compact('presupuesto','producto','proveedor','cliente','especificacionesCliente'));
                 // else
                 // $pdf = \PDF::loadView('presupuestos.presupuestopdfeditorial', compact('presupuesto','producto','proveedor','cliente'));
         }
         else{
             $producto = $presupuesto->presupuestoproductos->first()?->producto;
-            $pdf = \PDF::loadView('presupuestos.presupuestopdfotros', compact('presupuesto','proveedor','cliente','producto'));
+            $pdf = \PDF::loadView('presupuestos.presupuestopdfotros', compact('presupuesto','proveedor','cliente','producto','especificacionesCliente'));
         }
 
         $pdf->setPaper('a4','portrait');

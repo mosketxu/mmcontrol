@@ -198,6 +198,12 @@
                             <p>{!! nl2br(e($presupuesto->otros)) !!}</p>
                         </td>
                     </tr>
+                    @if(filled($especificacionesCliente ?? null))
+                    <tr style="">
+                        <td style="font-weight:bold; padding-left:3px;background-color: #FFE699;"  class="borde1">{{ __('milimetrica_pdf.especificaciones_cliente') }}</td>
+                        <td style="padding-left:3px;background-color: #FFF2CC;" class="borde1" colspan="2">{!! nl2br(e($especificacionesCliente)) !!}</td>
+                    </tr>
+                    @endif
                 </table>
                 {{-- @include('producto.ficha') --}}
             </div>
