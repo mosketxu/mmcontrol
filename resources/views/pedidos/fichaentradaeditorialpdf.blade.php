@@ -123,6 +123,14 @@
                                 <p>{!! nl2br(e($pedido->otros)) !!}</p>
                             </td>
                         </tr>
+                    @if(filled($especificacionesCliente ?? null))
+                        <tr>
+                            <td  width=25% style="font-weight:bold; padding-left:3px;background-color: #FFE699;border-style: solid; border-width: .6; border-color: gray">{{__('milimetrica_pdf.especificaciones_cliente')}}</td>
+                            <td  width=75% style="padding-left:10px;background-color: #FFF2CC;border-style: solid; border-width: .6; border-color: gray" colspan="2">
+                                <p>{!! nl2br(e($especificacionesCliente)) !!}</p>
+                            </td>
+                        </tr>
+                    @endif
                     </table>
                     <table width="80%" style="margin-top:20px; " cellspacing="0" cellpadding="2" class="mx-auto ">
                         @foreach ($pedido->subpedidos as $subpedido )
