@@ -174,17 +174,20 @@ class PedidoController extends Controller
         app()->setLocale(strtolower($p->idioma?->nombre ?? 'es'));
 
         $pedido = Pedido::with(['cliente','contacto','idioma','distribuciones','subpedidos','tareas','laminado','caja',])->find($pedidoid);
+        // Especificaciones cliente (ficha del cliente) también en el PDF de la entrada de pedido (petición de Marta 22-dic-2026).
+        // Son notas internas: a un usuario con rol Cliente no se le muestran.
+        $especificacionesCliente = (auth()->user()?->hasRole('Cliente')) ? null : $pedido?->cliente?->especificaciones;
 
         if($tipo=='1'){
             // Editorial: un único producto por pedido.
             $vista='pedidos.fichaentradaeditorialpdf';
             $productos = PedidoProducto::with('producto')->where('pedido_id',$pedidoid)->first()?->producto;
-            $pdf = \PDF::loadView($vista, compact('pedido','productos'));
+            $pdf = \PDF::loadView($vista, compact('pedido','productos','especificacionesCliente'));
         }else{
             // Packaging/Propios: varias líneas de producto, cada una con su propia cantidad.
             $vista='pedidos.fichaentradaotrospdf';
             $pedidoproductos = PedidoProducto::with('producto')->where('pedido_id',$pedidoid)->get();
-            $pdf = \PDF::loadView($vista, compact('pedido','pedidoproductos'));
+            $pdf = \PDF::loadView($vista, compact('pedido','pedidoproductos','especificacionesCliente'));
         }
 
         $pdf->setPaper('a4','portrait');
